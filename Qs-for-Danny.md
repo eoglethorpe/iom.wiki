@@ -1,0 +1,1 @@
+ - the API URLs are public - will this always be the case?
