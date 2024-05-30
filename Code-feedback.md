@@ -97,32 +97,20 @@ When you want to use this method, you do:
 
 An additional benefit of this is that values you don't use don't take up any space in your analysis code.
 
-## "One lining" [not finished, need to find a better example]
-There a number of sequential lines of codes with lots of intermediate variables that you can just make into one statement. The downside of this is that it decreases readability to a certain degree, and can be harder to troubleshoot.
-
-For example:
-
-    sorted_df_sector_received = df_merged_sector_received.sort_values(by='chng_received_rate', ascending=False)
-    sector_received_rate_1 = sorted_df_sector_received.iloc[0]
-    sector_received_rate_1_name = sector_received_rate_1['sector']
-    sector_received_rate_1_value = sector_received_rate_1['chng_received_rate']
-    sector_received_rate_1_value_chng = "increased" if sector_received_rate_1_value > 0 else "decreased"
-    sector_received_rate_1_value = abs(sector_received_rate_1_value)
-
-Can be re-written as:
-
-    sorted_df_sector_received = df_merged_sector_received.sort_values(by='chng_received_rate', ascending=False)
-    sector_received_rate_1 = sorted_df_sector_received.iloc[0]
-    sector_received_rate_1_name = sector_received_rate_1['sector']
-    sector_received_rate_1_value = sector_received_rate_1['chng_received_rate']
-    sector_received_rate_1_value_chng = "increased" if sector_received_rate_1_value > 0 else "decreased"
-    sector_received_rate_1_value = abs(sector_received_rate_1_value)
-
 ## Using regular Python files
 Jupyter notebooks are great for doing analysis and playing around with data, but they aren't ideal for production code. I'd recommend keeping all production code in `.py` files and in respective methods (see above).  One of my favorite Python tutorial sites if you need one is [The Hitchhiker’s Guide to Python](https://docs.python-guide.org/) 
 
 ## Testing
-I don't think you'd need to do it for all your methods, but for more complex ones that are liable to break I'd recommend having tests written (this is an example of why `.py` files are much more versatile than Jupyter files. Some details [here](https://docs.python-guide.org/writing/tests/).
+I don't think you'd need to do it for all your methods, but for more complex ones that are liable to break I'd recommend having te gfsts written (this is an example of why `.py` files are much more versatile than Jupyter files. Some details [here](https://docs.python-guide.org/writing/tests/).
 
 ## yaml
 I think ultimately we'll want to use `yaml` files to configure how analysis code runs. It means that when you need to change parameters for how code runs (i.e. time frame etc), you won't need to change anything in code. Some info on it is [here](https://python.land/data-processing/python-yaml).
+
+## Output structure
+Currently all outputs are being saved in the same folder - it would be useful to put the output into subfolders to improve organization and be easier to navigate for new users. Same for the python scripts and Jupyter scripts - we can talk more about specific structure later. Similarly file names could be more explicitly labeled.
+## requirements.txt
+Having a requirements file makes it easier to setup the code environment and manage dependency/maintenance in the future. More info [here](https://pip.pypa.io/en/stable/user_guide/#requirements-files).
+## Improved function descriptions
+Jupyter code blocks (and methods once they're implemented) could be improved by including a summary of what they do, their input and their output (and preferably their types (`int`, `List`, `DataFrame` etc)
+## Shortening files
+Currently the analysis files are quite long and could be broken up into smaller files which would make reading and modifying the files easier. This will be much easier once we move the methods into a separate file. Everyone has different limit preferences - I've heard some people say 100 lines max, while others 400-500.
